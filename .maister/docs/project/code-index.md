@@ -283,6 +283,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `plugins/ai-description/` | AI-description plugin (frontend) |
 | `plugins/box-size/` | Box-size plugin (frontend) |
 | `plugins/warehouse/` | Warehouse plugin |
+| `plugins/delivery-methods/` | Delivery methods plugin (global courier list + per-product disable toggles) |
 | `plugins/sdk.ts` / `plugins/server-sdk.ts` | Plugin browser/server SDKs |
 | `mcp-server/` | MCP server (separate Maven module) |
 | `tools/kg-claude-demo/` | KG + Claude demo tooling |
@@ -291,3 +292,14 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `litellm/` | LiteLLM proxy config |
 | `compose.yml` | Docker Compose for local dev (PostgreSQL + services) |
 | `start-dev.sh` | Local dev startup script |
+
+---
+
+## Host Frontend Plugin Integration (`src/main/frontend/src/`)
+
+This index otherwise catalogs the Java backend only; these two files are the host-side wiring that every plugin (including the ones listed above) depends on, so they're called out explicitly rather than folded into the per-plugin rows.
+
+| File | Role |
+|------|------|
+| `components/layout/Sidebar.tsx` | Renders each registered plugin's `menu.main` extension point as a sidebar nav item; gated on the `EDIT` permission (not `PLUGIN_MANAGEMENT`, which only gates the separate plugin-registry admin link) |
+| `components/shared/Icons.tsx` | Resolves a plugin manifest's `icon` string (e.g. `"truck"`) to a `lucide-react` component via a hardcoded `ICON_MAP`, falling back to a dynamic kebab-to-PascalCase lookup, then to `Plug` if still unresolved |

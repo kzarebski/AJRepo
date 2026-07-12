@@ -37,7 +37,11 @@ export function isMethodEnabledForProduct(methodId: string, config: ProductDeliv
 export function getCanEditFromToken(token: string | null): boolean {
   if (!token) return false;
   try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
+    // JWT payloads are Base64URL (uses -/_ instead of +//, no padding), but atob()
+    // only understands standard Base64 and throws on those characters — convert first,
+    // otherwise a subset of legitimately valid tokens would be misread as invalid.
+    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(base64));
     const permissions = (payload.permissions ?? []) as string[];
     return permissions.includes("EDIT");
   } catch {
