@@ -178,6 +178,10 @@ services:
     image: mcr.microsoft.com/presidio-analyzer:latest
     ports:
       - '5002:3000'
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:3000/health')\""]
       interval: 15s

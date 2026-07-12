@@ -65,6 +65,7 @@ function PluginMenuItems() {
 export function Sidebar() {
   const { permissions } = useAuth();
   const hasPluginManagement = permissions.includes("PLUGIN_MANAGEMENT");
+  const hasEdit = permissions.includes("EDIT");
 
   return (
     <Box
@@ -94,7 +95,7 @@ export function Sidebar() {
         {hasPluginManagement && (
           <NavItem to="/plugins" label="Plugins" icon={PluginsIcon} />
         )}
-        {hasPluginManagement && <PluginMenuItems />}
+        {hasEdit && <PluginMenuItems />}
       </Flex>
     </Box>
   );
