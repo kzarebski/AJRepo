@@ -22,6 +22,9 @@ Java 25, Spring Boot 4.0.5 (WebMVC, JPA, JOOQ, Liquibase), PostgreSQL, Maven, Te
 ### Architecture (`project/architecture.md`)
 Microkernel (plugin-based) architecture pattern — currently in pre-alpha scaffolding phase. Documents application core structure, database layer (Liquibase + PostgreSQL), test infrastructure (TestContainers), target data flow, and planned package structure.
 
+### Code Index (`project/code-index.md`)
+Fast navigation map: every source package → purpose, all REST endpoints with controller locations, DB tables with owning entities and migration files, test class inventory, and external directory overview. Read this before grepping — it covers the full codebase in one place.
+
 ---
 
 ## Technical Standards
