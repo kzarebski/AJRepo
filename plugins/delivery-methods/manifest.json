@@ -1,0 +1,21 @@
+{
+  "name": "Delivery Methods",
+  "version": "1.0.0",
+  "url": "http://localhost:3010",
+  "description": "Manage courier delivery methods and per-product availability",
+  "extensionPoints": [
+    {
+      "type": "menu.main",
+      "label": "Delivery Methods",
+      "icon": "truck",
+      "path": "/",
+      "priority": 90
+    },
+    {
+      "type": "product.detail.tabs",
+      "label": "Delivery",
+      "path": "/product-delivery",
+      "priority": 55
+    }
+  ]
+}
