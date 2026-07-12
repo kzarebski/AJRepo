@@ -7,6 +7,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 ## Source Packages (`src/main/java/pl/devstyle/aj/`)
 
 ### `api/` — Cross-cutting HTTP layer
+
 | File | Role |
 |------|------|
 | `AuthController` | `POST /api/auth/login` — JWT login |
@@ -17,12 +18,14 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 ### `core/` — Infrastructure and framework
 
 #### `core/` (root)
+
 | File | Role |
 |------|------|
 | `BaseEntity` | `@MappedSuperclass` with `id`, `createdAt`, `@Version updatedAt` |
 | `JpaAuditingConfig` | Enables `@CreatedDate` / `@LastModifiedDate` |
 
 #### `core/error/`
+
 | File | Role |
 |------|------|
 | `GlobalExceptionHandler` | `@ControllerAdvice` — maps domain exceptions to HTTP responses |
@@ -31,6 +34,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `ErrorResponse` | Standard error body |
 
 #### `core/security/`
+
 | File | Role |
 |------|------|
 | `SecurityConfiguration` | Central `SecurityFilterChain` — all authorization rules live here |
@@ -39,6 +43,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `CustomUserDetailsService` | Loads `User` by username for Spring Security |
 
 #### `core/oauth2/`
+
 | File | Role |
 |------|------|
 | `OAuth2MetadataController` | `GET /api/oauth2/client-info`, `GET /.well-known/oauth-authorization-server` |
@@ -53,6 +58,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `OAuth2ClientAuthenticator` | Authenticates clients during token exchange |
 
 #### `core/plugin/`
+
 | File | Role |
 |------|------|
 | `PluginController` | `GET/PUT/DELETE/PATCH /api/plugins/**` — registry management |
@@ -69,6 +75,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `PluginResponse` / `PluginObjectResponse` / `SetEnabledRequest` | DTOs |
 
 ### `category/` — Category domain
+
 | File | Role |
 |------|------|
 | `CategoryController` | `GET/POST/PUT/DELETE /api/categories` |
@@ -79,6 +86,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `CategoryResponse` / `CreateCategoryRequest` / `UpdateCategoryRequest` | DTOs |
 
 ### `product/` — Product domain
+
 | File | Role |
 |------|------|
 | `ProductController` | `GET/POST/PUT/DELETE /api/products` |
@@ -89,6 +97,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `ProductResponse` / `CreateProductRequest` / `UpdateProductRequest` | DTOs |
 
 ### `user/` — User domain
+
 | File | Role |
 |------|------|
 | `User` | JPA entity (table: `users`) |
@@ -98,6 +107,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 ### `footprint/` — Carbon footprint module (hexagonal architecture)
 
 #### `footprint/api/` — Public facade and types (inward-facing)
+
 | File | Role |
 |------|------|
 | `FootprintFacade` | Interface — entry point for all footprint calculations |
@@ -110,6 +120,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `exception/` | Typed exceptions: `MissingFactorException`, `InvalidParametersException`, `ApplicabilityResolutionException`, `FactorVersionOverlapException`, `MissingProductAttributeException`, `FootprintCalculationException` |
 
 #### `footprint/internal/` — Domain engine (private)
+
 | File | Role |
 |------|------|
 | `DefaultFootprintFacade` | Implements `FootprintFacade` |
@@ -121,12 +132,14 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `ports/ProductAttributesPort` | SPI — fetch product attributes |
 
 #### `footprint/spi/stub/` — Dev/test adapters
+
 | File | Role |
 |------|------|
 | `InMemoryEmissionFactorPort` | In-memory stub (active when `app.footprint.adapters=in-memory`) |
 | `InMemoryProductAttributesPort` | In-memory stub for product attributes |
 
 #### `footprint/web/` — HTTP layer
+
 | File | Role |
 |------|------|
 | `FootprintController` | `GET /api/products/{productId}/footprint` |
@@ -134,12 +147,14 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `FootprintExceptionHandler` | `@ControllerAdvice` scoped to footprint exceptions |
 
 #### `footprint/export/` — Export layer
+
 | File | Role |
 |------|------|
 | `FootprintExportController` | `GET /api/footprints/calculations/{correlationId}/export` |
 | `BreakdownCsvFlattener` | Converts breakdown tree to CSV rows |
 
 #### `footprint/audit/` — Audit persistence
+
 | File | Role |
 |------|------|
 | `FootprintAuditListener` | `@EventListener` — persists audit records async with retry |
@@ -149,11 +164,13 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `FootprintCalculatedEvent` | Spring event published after each calculation |
 
 #### `footprint/config/`
+
 | File | Role |
 |------|------|
 | `FootprintModuleConfig` | `@Configuration` — wires adapters based on `app.footprint.adapters` property |
 
 ### `archetype/pricing/` — Pricing calculator archetype
+
 | File | Role |
 |------|------|
 | `Calculator` | Base interface for pricing strategies |
@@ -228,6 +245,7 @@ Quick navigation map for the `aj` codebase. Use this instead of running `find`/`
 | `WithMockEditUser` | Custom annotation — injects edit-permission JWT principal |
 
 ### Test classes by module
+
 | Test Class | What it tests |
 |------------|---------------|
 | `CategoryIntegrationTests` | Category CRUD HTTP flows |

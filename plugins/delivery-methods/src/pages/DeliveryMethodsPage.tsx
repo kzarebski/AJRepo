@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getSDK } from "../../../sdk";
-import { toDeliveryMethod } from "../domain";
+import { getCanEditFromToken, toDeliveryMethod } from "../domain";
 import type { DeliveryMethod } from "../domain";
 
 export function DeliveryMethodsPage() {
@@ -45,15 +45,9 @@ export function DeliveryMethodsPage() {
       try {
         const sdk = getSDK();
         const token = await sdk.hostApp.getToken();
-        if (token) {
-          try {
-            const payload = JSON.parse(atob(token.split(".")[1]));
-            const permissions = (payload.permissions ?? []) as string[];
-            setCanEdit(permissions.includes("EDIT"));
-          } catch {
-            /* invalid token — leave canEdit false */
-          }
-        }
+        setCanEdit(getCanEditFromToken(token));
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to resolve permissions.");
       } finally {
         await loadMethods();
         setLoading(false);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getSDK } from "../../../sdk";
-import { toDeliveryMethod, toProductDeliveryConfig } from "../domain";
+import { getCanEditFromToken, toDeliveryMethod, toProductDeliveryConfig } from "../domain";
 import type { DeliveryMethod } from "../domain";
 
 export function ProductDeliveryTab() {
@@ -24,15 +24,7 @@ export function ProductDeliveryTab() {
     async function load() {
       try {
         const token = await sdk.hostApp.getToken();
-        if (token) {
-          try {
-            const payload = JSON.parse(atob(token.split(".")[1]));
-            const permissions = (payload.permissions ?? []) as string[];
-            setCanEdit(permissions.includes("EDIT"));
-          } catch {
-            /* invalid token — leave canEdit false */
-          }
-        }
+        setCanEdit(getCanEditFromToken(token));
 
         const [objects, data] = await Promise.all([
           sdk.thisPlugin.objects.list("method"),
@@ -132,6 +124,7 @@ export function ProductDeliveryTab() {
                           type="checkbox"
                           checked={enabled}
                           onChange={() => toggleMethod(method.objectId)}
+                          aria-label={`Enable ${method.name} for this product`}
                         />
                       ) : (
                         <span className={`tc-badge ${enabled ? "tc-badge--success" : "tc-badge--danger"}`}>

@@ -32,3 +32,15 @@ export function toProductDeliveryConfig(data: Record<string, unknown> | null | u
 export function isMethodEnabledForProduct(methodId: string, config: ProductDeliveryConfig): boolean {
   return !config.disabledMethodIds.includes(methodId);
 }
+
+/** Decode the EDIT permission out of a host JWT. Returns false for a missing or malformed token. */
+export function getCanEditFromToken(token: string | null): boolean {
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    const permissions = (payload.permissions ?? []) as string[];
+    return permissions.includes("EDIT");
+  } catch {
+    return false;
+  }
+}
